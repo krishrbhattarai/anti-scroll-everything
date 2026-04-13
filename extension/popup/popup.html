@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anti-Scroll Everything</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=DM+Mono:wght@400;500&display=swap');
+
+    :root {
+      --bg: #f9f6f0;
+      --fg: #1a1a1a;
+      --accent: #c0392b;
+      --muted: #888;
+      --border: #e0ddd7;
+      --card: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 300px;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: 'DM Mono', monospace;
+      padding: 0;
+      min-height: 240px;
+    }
+
+    .header {
+      background: var(--fg);
+      color: var(--bg);
+      padding: 16px 20px 14px;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .header-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+    }
+
+    .header-tag {
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-family: 'DM Mono', monospace;
+    }
+
+    .body {
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .platform-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+
+    .platform-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .platform-name {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    .platform-status {
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .platform-status.active {
+      color: #27ae60;
+    }
+
+    .platform-status.coming-soon {
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* Toggle switch */
+    .toggle {
+      position: relative;
+      width: 36px;
+      height: 20px;
+    }
+
+    .toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle-slider {
+      position: absolute;
+      inset: 0;
+      background: #ccc;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .toggle-slider::before {
+      content: '';
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      left: 3px;
+      top: 3px;
+      background: white;
+      border-radius: 50%;
+      transition: transform 0.2s;
+    }
+
+    .toggle input:checked + .toggle-slider {
+      background: var(--fg);
+    }
+
+    .toggle input:checked + .toggle-slider::before {
+      transform: translateX(16px);
+    }
+
+    .toggle input:disabled + .toggle-slider {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+    }
+
+    .footer {
+      padding: 10px 20px 14px;
+      font-size: 9px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span class="header-title">Anti-Scroll</span>
+    <span class="header-tag">v0.1.1</span>
+  </div>
+
+  <div class="body">
+    <!-- YouTube -->
+    <div class="platform-row">
+      <div class="platform-left">
+        <span class="platform-name">YouTube</span>
+        <span class="platform-status active" id="yt-status">6 videos · No Shorts · Active</span>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="yt-toggle" checked />
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+
+    <!-- Instagram -->
+    <div class="platform-row">
+      <div class="platform-left">
+        <span class="platform-name">Instagram</span>
+        <span class="platform-status active" id="ig-status">6 posts · No Reels · Active</span>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="ig-toggle" checked />
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+
+    <!-- Facebook - coming soon -->
+    <div class="platform-row">
+      <div class="platform-left">
+        <span class="platform-name">Facebook</span>
+        <span class="platform-status coming-soon">Coming soon</span>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" disabled />
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+
+    <div class="divider"></div>
+  </div>
+
+  <div class="footer">Detox Doomscrolling. 6 chances. 5 minutes</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

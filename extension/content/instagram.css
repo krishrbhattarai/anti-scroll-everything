@@ -1,0 +1,127 @@
+
+/* Reels nav item (svg title = "Reels" or the link href contains /reels) */
+a[href="/reels/"],
+a[href*="/reels"] { display: none !important; }
+
+/* The nav item *wrapping* a Reels link */
+nav a[href="/reels/"],
+nav a[href*="/reels"] { display: none !important; }
+
+/* Explore / search tab in bottom nav (mobile web) */
+/* We keep search but kill the Explore *grid* — see JS */
+
+/* Explore tab */
+a[href="/explore/"],
+a[href*="/explore"] { display: none !important; }
+
+/* Threads promo / cross-app upsells */
+a[href*="threads.net"],
+a[href*="/threads"] { display: none !important; }
+
+/* Shop / Marketplace tab */
+a[href*="/shop"],
+a[href*="/marketplace"] { display: none !important; }
+
+
+
+/* The Explore page grid (main[role="main"] on /explore) */
+/* Handled in JS since it's a full page — CSS hides the grid container */
+main[role="main"] [aria-label*="Explore"] { display: none !important; }
+
+
+/* "Suggested for you" header that appears after following accounts' posts */
+[data-testid*="suggested"],
+[aria-label*="Suggested"] { display: none !important; }
+
+
+/* Reel posts inside the feed have a video element + specific structure.
+   We hide them entirely — feed should be photos/carousels only. */
+article:has(video[playsinline]):has([aria-label*="Reel"]) {
+  display: none !important;
+}
+
+
+#antiscroll-ig-banner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 56px 24px 80px;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.as-ig-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-width: 380px;
+  text-align: center;
+}
+
+.as-ig-rule {
+  width: 32px;
+  height: 1px;
+  background: #8e8e8e;
+  margin-bottom: 8px;
+}
+
+.as-ig-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #262626;
+  letter-spacing: -0.2px;
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  .as-ig-title { color: #f5f5f5; }
+}
+
+.as-ig-subtitle {
+  margin: 0;
+  font-size: 13px;
+  color: #8e8e8e;
+  line-height: 1.5;
+}
+
+.as-ig-btn {
+  margin-top: 18px;
+  padding: 9px 24px;
+  border: 1px solid #dbdbdb;
+  background: transparent;
+  color: #262626;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background 0.15s, border-color 0.15s;
+  min-width: 180px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .as-ig-btn { color: #f5f5f5; border-color: #363636; }
+}
+
+.as-ig-btn:hover:not(:disabled) {
+  background: #f5f5f5;
+}
+
+@media (prefers-color-scheme: dark) {
+  .as-ig-btn:hover:not(:disabled) { background: #1a1a1a; }
+}
+
+.as-ig-btn--cooldown {
+  opacity: 0.45;
+  cursor: not-allowed;
+  border-style: dashed;
+}
+
+.as-ig-hint {
+  margin: 4px 0 0;
+  font-size: 11px;
+  color: #c7c7c7;
+}

@@ -1,0 +1,209 @@
+
+/* Hide entire left sidebar on YouTube */
+#guide,
+ytd-mini-guide-renderer,
+ytd-guide-renderer {
+  display: none !important;
+}
+
+/* Let main content take full width */
+ytd-page-manager[guide-persistent-and-visible] #primary {
+  margin-left: 0 !important;
+}
+
+ytd-rich-grid-renderer {
+  margin-left: 0 !important;
+}
+/* Shorts viewer — hide up/down navigation controls */
+ytd-reel-player-overlay-renderer #navigation-button-up,
+ytd-reel-player-overlay-renderer #navigation-button-down,
+ytd-shorts ytd-button-renderer:has(button[aria-label*="Next"]),
+ytd-shorts ytd-button-renderer:has(button[aria-label*="Previous"]) {
+  display: none !important;
+}
+/* Shorts viewer — hide up/down navigation */
+#navigation-button-up,
+#navigation-button-down {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+/* Homepage Shorts shelf */
+ytd-rich-section-renderer { display: none !important; }
+
+/* Shorts in left nav (all known element types) */
+ytd-guide-entry-renderer:has(a[href="/shorts"]),
+ytd-mini-guide-entry-renderer:has(a[href="/shorts"]),
+ytd-guide-collapsible-entry-renderer:has(a[href="/shorts"]) {
+  display: none !important;
+}
+
+/* Shorts reel items if they ever leak into the grid */
+ytd-reel-item-renderer,
+ytd-reel-shelf-renderer { display: none !important; }
+
+/* Channel page Shorts tab — multiple YouTube layouts */
+tp-yt-paper-tab:has([title="Shorts"]),
+yt-tab-shape[tab-title="Shorts"],
+yt-tab-shape:has(> [title="Shorts"]),
+ytd-tab-renderer:has([title="Shorts"]),
+[tab-title="Shorts"] { display: none !important; }
+
+
+/* Hide the entire collapsible sections (Explore, More from YouTube, etc.) */
+ytd-guide-collapsible-entry-renderer { display: none !important; }
+ytd-guide-section-renderer:not(:first-of-type) { display: none !important; }
+
+/* Hide individual nav items we don't need */
+/* Trending, Shopping, Music, Films, Live, Gaming, News, Sport, Courses, Fashion, Podcasts */
+ytd-guide-entry-renderer:has(a[href="/feed/trending"]),
+ytd-guide-entry-renderer:has(a[href="/feed/storefront"]),
+ytd-guide-entry-renderer:has(a[href*="music"]),
+ytd-guide-entry-renderer:has(a[href*="movies"]),
+ytd-guide-entry-renderer:has(a[href="/feed/live"]),
+ytd-guide-entry-renderer:has(a[href*="gaming"]),
+ytd-guide-entry-renderer:has(a[href*="news"]),
+ytd-guide-entry-renderer:has(a[href*="sports"]),
+ytd-guide-entry-renderer:has(a[href*="fashion"]),
+ytd-guide-entry-renderer:has(a[href*="podcasts"]),
+ytd-guide-entry-renderer:has(a[href*="courses"]),
+ytd-guide-entry-renderer:has(a[href="/feed/library"]),
+ytd-guide-entry-renderer:has(a[href="/feed/history"]) {
+  display: none !important;
+}
+
+/* History, Watch Later in mini guide */
+ytd-mini-guide-entry-renderer:has(a[href="/feed/history"]),
+ytd-mini-guide-entry-renderer:has(a[href="/feed/library"]) {
+  display: none !important;
+}
+
+/* "You" section header and its entries */
+ytd-guide-section-renderer:has([guide-section-title="You"]) { display: none !important; }
+
+
+/* Voice search button */
+#voice-search-button { display: none !important; }
+
+/* Notification bell */
+#notification-button,
+ytd-notification-topbar-button-renderer { display: none !important; }
+
+/* "Create" / upload button */
+ytd-topbar-menu-button-renderer:has([aria-label*="Create"]),
+#upload-btn { display: none !important; }
+
+/* YouTube Premium button */
+ytd-button-renderer:has(a[href*="premium"]) { display: none !important; }
+
+
+/* Topic chips / category filter bar */
+yt-chip-cloud-renderer,
+yt-chip-cloud-chip-renderer { display: none !important; }
+
+/* Promoted / ad content */
+ytd-display-ad-renderer,
+ytd-promoted-video-renderer,
+ytd-ad-slot-renderer { display: none !important; }
+
+/* "People also watch" / mix shelves */
+ytd-movie-offer-module-renderer { display: none !important; }
+
+
+/* End screen cards that pop up over the video */
+.ytp-ce-element { display: none !important; }
+
+/* Info cards (i button overlays) */
+.ytp-cards-teaser { display: none !important; }
+
+/* Autoplay toggle */
+ytd-compact-autoplay-renderer { display: none !important; }
+
+/* "Up next" autoplay banner */
+ytd-compact-autoplay-renderer { display: none !important; }
+
+#antiscroll-banner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 56px 24px 96px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.as-banner-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-width: 400px;
+  text-align: center;
+}
+
+.as-rule {
+  width: 32px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.2;
+  margin-bottom: 8px;
+}
+
+.as-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--yt-spec-text-primary, #0f0f0f);
+  letter-spacing: -0.3px;
+  font-family: 'Georgia', serif;
+}
+
+html[dark] .as-title, [dark] .as-title { color: #f1f1f1; }
+
+.as-subtitle {
+  margin: 0;
+  font-size: 13px;
+  color: var(--yt-spec-text-secondary, #717171);
+  font-family: 'Georgia', serif;
+  font-style: italic;
+}
+
+.as-btn {
+  margin-top: 20px;
+  padding: 10px 24px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: var(--yt-spec-text-primary, #0f0f0f);
+  font-family: 'Georgia', serif;
+  font-size: 13px;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background 0.15s, color 0.15s;
+  min-width: 200px;
+  letter-spacing: 0.3px;
+}
+
+html[dark] .as-btn, [dark] .as-btn { color: #f1f1f1; }
+
+.as-btn:hover:not(:disabled) {
+  background: var(--yt-spec-text-primary, #0f0f0f);
+  color: #fff;
+}
+
+html[dark] .as-btn:hover:not(:disabled), [dark] .as-btn:hover:not(:disabled) {
+  background: #f1f1f1;
+  color: #0f0f0f;
+}
+
+.as-btn--cooldown {
+  opacity: 0.4;
+  cursor: not-allowed;
+  border-style: dashed;
+}
+
+.as-hint {
+  margin: 6px 0 0;
+  font-size: 11px;
+  color: var(--yt-spec-text-secondary, #aaa);
+  font-family: 'Georgia', serif;
+  letter-spacing: 0.2px;
+}
